@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11100f" />
+    <meta name="description" content="Order fresh rice meals, platters, and drinks from FoodHub House of Silog Street in Maguikay, Mandaue City." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>FoodHub | House of Silog Street</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#menu">Skip to menu</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FoodHub House of Silog Street home">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <span><strong>FOOD<span>HUB</span></strong><small>HOUSE OF SILOG STREET</small></span>
+      </a>
+      <div class="header-actions">
+        <button id="install-button" class="button button-outline install-button" type="button" hidden>Install app</button>
+        <button id="cart-open" class="button button-primary cart-button" type="button" aria-haspopup="dialog">
+          <span aria-hidden="true">🛒</span> <span>Cart</span> <span id="cart-count" class="count-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">🔥 Good Food. Good Mood.</p>
+          <h1 id="hero-title">Fiery flavors.<br /><span>Made fresh daily.</span></h1>
+          <p class="hero-description">Crispy Buffalo Wings, Sizzling Sisig, Pork Tongkatsu, and more. Order your favorites for delivery or free pick-up in Maguikay.</p>
+          <div class="hero-links">
+            <a class="info-chip" href="https://maps.google.com/?q=V.+Alba%C3%B1o+St,+Maguikay,+Mandaue+City" target="_blank" rel="noreferrer">📍 V. Albaño St., Maguikay, Mandaue City</a>
+            <a class="info-chip" href="tel:09491529616">📞 Orders: 0949 152 9616</a>
+          </div>
+        </div>
+        <aside class="order-note" aria-label="Ordering information">
+          <span class="open-label"><span aria-hidden="true">●</span> Order by phone</span>
+          <p>Delivery is ₱30, or pick up for free.</p>
+          <a class="button button-gold" href="#menu">Browse the menu <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="tel:09616301241">Planning an event? Call 0961 630 1241</a>
+        </aside>
+      </section>
+
+      <section id="menu" class="menu-section" aria-labelledby="menu-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Made for you</p>
+            <h2 id="menu-heading">The menu</h2>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search menu</span>
+            <input id="search" type="search" placeholder="Search meals..." autocomplete="off" />
+          </label>
+        </div>
+        <div id="categories" class="category-list" role="group" aria-label="Filter menu by category"></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="menu-grid" class="menu-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span aria-hidden="true">🍽️</span>
+          <h3>No matching meals</h3>
+          <p>Try a different search or category.</p>
+        </div>
+      </section>
+
+      <section class="event-banner" aria-labelledby="event-heading">
+        <div>
+          <p class="eyebrow">For your next get-together</p>
+          <h2 id="event-heading">Pack meals &amp; <span>party trays</span></h2>
+          <p>Hosting a birthday, office meeting, or barkada hangout? Ask us about freshly prepared group orders.</p>
+        </div>
+        <a class="button button-primary" href="tel:09616301241">📞 Inquire: 0961 630 1241</a>
+      </section>
+
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">🔥</span>
+          <span><strong>FOOD<span>HUB</span></strong><small>HOUSE OF SILOG STREET</small></span>
+        </a>
+        <p>V. Albaño St., Maguikay, Mandaue City · <a href="tel:09491529616">0949 152 9616</a> · <a href="https://www.facebook.com/share/151b4vcA26L/" target="_blank" rel="noreferrer">Facebook: FoodHub Maguikay</a></p>
+        <p class="offline-note">This app can be installed on your phone. Menu works offline after your first visit; placing an order needs your messaging or phone service.</p>
+      </footer>
+    </main>
+
+    <div id="mobile-cart" class="mobile-cart" hidden>
+      <button id="mobile-cart-open" class="button button-primary" type="button">
+        <span><span id="mobile-count">0</span> items · View order</span><strong id="mobile-total">₱0</strong>
+      </button>
+    </div>
+
+    <dialog id="cart-dialog" class="app-dialog" aria-labelledby="cart-heading">
+      <div class="dialog-header">
+        <div><p class="eyebrow">FoodHub · Maguikay</p><h2 id="cart-heading">Your order</h2></div>
+        <button class="icon-button" type="button" data-close="cart-dialog" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <fieldset class="order-type">
+          <legend class="visually-hidden">Choose delivery or pick-up</legend>
+          <label><input type="radio" name="order-type" value="Delivery" checked /> Delivery <small>+₱30</small></label>
+          <label><input type="radio" name="order-type" value="Pick-up" /> Pick-up <small>Free</small></label>
+        </fieldset>
+        <div class="total-row"><span>Subtotal</span><strong id="subtotal">₱0</strong></div>
+        <div class="total-row"><span>Delivery fee</span><strong id="delivery-fee">₱30</strong></div>
+        <div class="total-row grand-total"><span>Total</span><strong id="total">₱0</strong></div>
+        <button id="checkout-open" class="button button-gold full-width" type="button" disabled>Continue to order</button>
+      </div>
+    </dialog>
+
+    <dialog id="checkout-dialog" class="app-dialog" aria-labelledby="checkout-heading">
+      <div class="dialog-header">
+        <div><p class="eyebrow">Almost there</p><h2 id="checkout-heading">Your details</h2></div>
+        <button class="icon-button" type="button" data-close="checkout-dialog" aria-label="Close checkout">✕</button>
+      </div>
+      <form id="checkout-form" class="checkout-form">
+        <label>Full name
+          <input id="customer-name" name="name" autocomplete="name" required />
+        </label>
+        <label>Contact number
+          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required />
+        </label>
+        <label>Payment method
+          <select id="payment-method" name="payment">
+            <option>Cash on delivery / pick-up</option>
+            <option>GCash</option>
+          </select>
+        </label>
+        <label>Address or order notes
+          <textarea id="customer-notes" name="notes" rows="3" placeholder="Street, landmark, or special requests"></textarea>
+        </label>
+        <p class="checkout-total">Amount due <strong id="checkout-total">₱0</strong></p>
+        <button class="button button-primary full-width" type="submit">Prepare order message</button>
+      </form>
+      <div id="order-result" class="order-result" hidden>
+        <p class="success-message">Your order summary is ready. It has not been sent to the restaurant yet.</p>
+        <pre id="order-summary"></pre>
+        <div class="result-actions">
+          <button id="send-order" class="button button-primary" type="button">Open SMS</button>
+          <button id="copy-order" class="button button-outline" type="button">Copy summary</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "FoodHub - House of Silog Street",
+  "short_name": "FoodHub",
+  "description": "Order fresh meals from FoodHub in Maguikay, Mandaue City.",
+  "lang": "en-PH",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
